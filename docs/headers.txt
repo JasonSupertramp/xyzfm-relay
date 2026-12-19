@@ -1,0 +1,5 @@
+Server: Tengine
+Content-Type: text/html; charset=utf-8
+Location: https://other-qiniu.jellow.site/FhEi1bTQcmeuFbRVwNPGOt1IxLoD.html
+content-type: text/html
+server: openresty
