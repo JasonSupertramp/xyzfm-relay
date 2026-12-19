@@ -22,8 +22,12 @@ jobs:
       - name: Fetch feed
         run: |
           mkdir -p docs
-          code=$(curl -sL -m 40 -o /tmp/f.xml -w '%{http_code}' 'https://feed.xyzfm.space/cp6pjp8fjudd' || true)
+          UA='Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'
+          code=$(curl -sL -m 40 -A "$UA" -D /tmp/h.txt -o /tmp/f.xml -w '%{http_code}' 'https://feed.xyzfm.space/cp6pjp8fjudd' || true)
           echo "http=$code bytes=$(wc -c < /tmp/f.xml 2>/dev/null || echo 0)"
+          grep -i -E '^(HTTP/|x-tengine|content-type|location|server):' /tmp/h.txt | head -20 > docs/headers.txt
+          head -c 600 /tmp/f.xml > docs/head.txt
+          cat docs/headers.txt; echo '---'; cat docs/head.txt; echo
           if [ "$code" = "200" ] && grep -q '<rss' /tmp/f.xml; then
             cp /tmp/f.xml docs/xyzfm.xml
             echo "OK bytes=$(wc -c < /tmp/f.xml) at $(date -u +%FT%TZ)" > docs/status.txt
